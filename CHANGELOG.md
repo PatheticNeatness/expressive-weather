@@ -2,6 +2,12 @@
 
 What's new in every version of Expressive Weather, newest first. The app shows this same list in **Settings → Updates → What's new**.
 
+## 1.12.0 (2026-12-27)
+
+### New
+- **Cloud Nine, a new hidden game:** it replaces Drop Dash. Drop weather into the box; two of the same merge into the next bigger one, all the way up. The game ends when the pile stays above the line. Open it offline, or by tapping the version in *Settings* seven times.
+- **Links from other apps:** a calendar or planner, for example, can open Expressive Weather at a place and day. The place is only saved if you tap save. The README explains how the links work.
+
 ## 1.11.0 (2026-12-27)
 
 ### New

@@ -375,18 +375,20 @@
     <string name="s_upd_update">アップデート</string>
     <string name="s_upd_later">後で</string>
 
-    <!-- Drop Dash: hidden mini game (you steer a raindrop) -->
+    <!-- Cloud Nine: mini game (drop weather balls, equal ones merge) -->
     <string name="s_game_exit">終了</string>
     <!-- %1$d = current score, %2$d = best score -->
     <string name="s_game_score_best">%1$d   ·   ベスト %2$d</string>
-    <!-- Shown when the raindrop is lost (game over) -->
-    <string name="s_game_over">蒸発してしまった！</string>
-    <string name="s_game_title">Drop Dash</string>
+    <!-- Shown when the box is full (game over) -->
+    <string name="s_game_over">空がいっぱいです！</string>
+    <string name="s_game_title">Cloud Nine</string>
     <!-- %1$d = final score -->
     <string name="s_game_score">スコア %1$d</string>
     <!-- %1$d = final score, which is a new personal best -->
     <string name="s_game_score_new_best">スコア %1$d · 自己ベスト更新！</string>
-    <string name="s_game_intro">ドラッグして雨粒を操作しましょう。\nしずくを集めて、太陽フレアと稲妻をよけてください。</string>
+    <string name="s_game_intro">ドラッグでねらい、指を離すと落ちます。\n同じもの同士がくっつくと大きくなります。9番目の雲を作れますか？</string>
+    <!-- Label for the ball that comes after this one -->
+    <string name="s_game_next">次</string>
     <string name="s_game_play_again">もう一度プレイ</string>
     <string name="s_game_start">スタート</string>
     <string name="s_group_backup">バックアップ</string>

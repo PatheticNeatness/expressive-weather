@@ -377,18 +377,20 @@
     <string name="s_upd_update">Update</string>
     <string name="s_upd_later">Later</string>
 
-    <!-- Drop Dash: hidden mini game (you steer a raindrop) -->
+    <!-- Cloud Nine: mini game (drop weather balls, equal ones merge) -->
     <string name="s_game_exit">Exit</string>
     <!-- %1$d = current score, %2$d = best score -->
     <string name="s_game_score_best">%1$d   ·   Best %2$d</string>
-    <!-- Shown when the raindrop is lost (game over) -->
-    <string name="s_game_over">Evaporated!</string>
-    <string name="s_game_title">Drop Dash</string>
+    <!-- Shown when the box is full (game over) -->
+    <string name="s_game_over">The sky is full!</string>
+    <string name="s_game_title">Cloud Nine</string>
     <!-- %1$d = final score -->
     <string name="s_game_score">Score %1$d</string>
     <!-- %1$d = final score, which is a new personal best -->
     <string name="s_game_score_new_best">Score %1$d · new best!</string>
-    <string name="s_game_intro">Drag to steer your raindrop.\nSoak up droplets, dodge sun flares and lightning.</string>
+    <string name="s_game_intro">Drag to aim, let go to drop.\nTwo of the same merge into something bigger. Can you make cloud nine?</string>
+    <!-- Label for the ball that comes after this one -->
+    <string name="s_game_next">Next</string>
     <string name="s_game_play_again">Play again</string>
     <string name="s_game_start">Start</string>
 

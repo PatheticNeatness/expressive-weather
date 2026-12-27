@@ -177,7 +177,7 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
         val selection = _state.value.selection.takeIf { s -> s == UiState.CURRENT || places.any { it.key == s } }
             ?: places.firstOrNull()?.key
         prefs.selection = selection
-        _state.update { it.copy(places = places, selection = selection, forecast = null, error = null) }
+        _state.update { it.copy(places = places, selection = selection, linked = null, forecast = null, error = null) }
         showCached()
         if (selection != null) refresh()
         updateWidgets()
@@ -417,7 +417,7 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
 
     fun onQueryChange(q: String) {
         val code = q.trim().lowercase()
-        if (code in dev.vis.weather.ui.game.DropDash.codes) {
+        if (code in dev.vis.weather.ui.game.CloudNineGame.codes) {
             _search.update { SearchState() }
             _nav.value = WidgetNav(null, -1, "game")
             return

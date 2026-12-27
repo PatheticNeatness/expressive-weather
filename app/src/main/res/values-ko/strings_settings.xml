@@ -375,18 +375,20 @@
     <string name="s_upd_update">업데이트</string>
     <string name="s_upd_later">나중에</string>
 
-    <!-- Drop Dash: hidden mini game (you steer a raindrop) -->
+    <!-- Cloud Nine: mini game (drop weather balls, equal ones merge) -->
     <string name="s_game_exit">나가기</string>
     <!-- %1$d = current score, %2$d = best score -->
     <string name="s_game_score_best">%1$d   ·   최고 %2$d</string>
-    <!-- Shown when the raindrop is lost (game over) -->
-    <string name="s_game_over">증발했어요!</string>
-    <string name="s_game_title">Drop Dash</string>
+    <!-- Shown when the box is full (game over) -->
+    <string name="s_game_over">하늘이 가득 찼어요!</string>
+    <string name="s_game_title">Cloud Nine</string>
     <!-- %1$d = final score -->
     <string name="s_game_score">점수 %1$d</string>
     <!-- %1$d = final score, which is a new personal best -->
     <string name="s_game_score_new_best">점수 %1$d · 최고 기록 경신!</string>
-    <string name="s_game_intro">드래그해서 빗방울을 조종하세요.\n물방울을 모으고 태양 플레어와 번개를 피하세요.</string>
+    <string name="s_game_intro">드래그해서 조준하고 손을 떼면 떨어져요.\n같은 것 두 개가 만나면 더 커져요. 아홉 번째 구름을 만들 수 있을까요?</string>
+    <!-- Label for the ball that comes after this one -->
+    <string name="s_game_next">다음</string>
     <string name="s_game_play_again">다시 하기</string>
     <string name="s_game_start">시작</string>
     <string name="s_group_backup">백업</string>

@@ -379,18 +379,20 @@
     <string name="s_upd_update">Aggiorna</string>
     <string name="s_upd_later">Più tardi</string>
 
-    <!-- Drop Dash: hidden mini game (you steer a raindrop) -->
+    <!-- Cloud Nine: mini game (drop weather balls, equal ones merge) -->
     <string name="s_game_exit">Esci</string>
     <!-- %1$d = current score, %2$d = best score -->
     <string name="s_game_score_best">%1$d   ·   Record %2$d</string>
-    <!-- Shown when the raindrop is lost (game over) -->
-    <string name="s_game_over">Evaporata!</string>
-    <string name="s_game_title">Drop Dash</string>
+    <!-- Shown when the box is full (game over) -->
+    <string name="s_game_over">Il cielo è pieno!</string>
+    <string name="s_game_title">Cloud Nine</string>
     <!-- %1$d = final score -->
     <string name="s_game_score">Punteggio %1$d</string>
     <!-- %1$d = final score, which is a new personal best -->
     <string name="s_game_score_new_best">Punteggio %1$d · nuovo record!</string>
-    <string name="s_game_intro">Trascina per guidare la tua goccia.\nRaccogli le goccioline, schiva i raggi del sole e i fulmini.</string>
+    <string name="s_game_intro">Trascina per mirare, rilascia per far cadere.\nDue uguali si uniscono in qualcosa di più grande. Arriverai alla nuvola nove?</string>
+    <!-- Label for the ball that comes after this one -->
+    <string name="s_game_next">Prossima</string>
     <string name="s_game_play_again">Gioca ancora</string>
     <string name="s_game_start">Inizia</string>
     <string name="s_group_backup">Backup</string>
