@@ -153,6 +153,8 @@ fun WeatherApp(vm: WeatherViewModel) {
             vm.clearSearch()
             if (stack.size > 1) pop() else tab(Screen.MAIN)
         }
+        val restore by vm.restore.collectAsStateWithLifecycle()
+        restore?.let { RestoreDialog(it, onConfirm = vm::confirmRestore, onDismiss = vm::cancelRestore) }
         UpdateDialog(updateUi, onUpdate = vm::installUpdate, onLater = vm::dismissUpdate)
 
         val openAlert: (AlertType) -> Unit = { alertType = it; push(Screen.ALERT_DETAIL) }
@@ -201,6 +203,7 @@ fun WeatherApp(vm: WeatherViewModel) {
                                 onOpenAlert = openAlert,
                                 onOpenMap = { tab(Screen.MAP) },
                                 onCustomize = { push(Screen.LAYOUT) },
+                                onOpenGame = { push(Screen.GAME) },
                             )
                             Screen.MAP -> {
                                 val place = state.activePlace ?: state.currentPlace ?: state.places.firstOrNull()
@@ -292,6 +295,8 @@ fun WeatherApp(vm: WeatherViewModel) {
                                 update = vm::updateSettings,
                                 onCheckUpdates = { vm.checkForUpdate() },
                                 onInstallUpdate = vm::installUpdate,
+                                onSaveBackup = vm::saveBackup,
+                                onOpenBackup = vm::openBackup,
                                 onOpen = { page ->
                                     when (page) {
                                         SettingsPage.APPEARANCE -> push(Screen.APPEARANCE)
@@ -304,6 +309,7 @@ fun WeatherApp(vm: WeatherViewModel) {
                                         SettingsPage.DATA -> push(Screen.DATA)
                                         SettingsPage.STATS -> push(Screen.STATS)
                                         SettingsPage.CHANGELOG -> push(Screen.CHANGELOG)
+                                        SettingsPage.GAME -> push(Screen.GAME)
                                     }
                                 },
                             )
