@@ -114,6 +114,23 @@ Everything is optional and set up in the **Alerts** tab. Each alert has its own 
 
 Plus **quiet hours** (alerts arrive silently overnight, but amber and red warnings still sound), a history of recent notifications, exact timing when Android allows it, and separate notification channels so you can fine-tune sounds in Android settings.
 
+## Watch app
+
+Expressive Weather also runs on **Wear OS** watches (Wear OS 3 and newer). It works on its own, without the phone app.
+
+<p>
+<img src="wear/src/test/screenshots/large/app_sunny_top.png" alt="Watch app: current conditions" width="24%" />
+<img src="wear/src/test/screenshots/large/app_sunny_hourly.png" alt="Watch app: next hours" width="24%" />
+<img src="wear/src/test/screenshots/large/tile_sunny.png" alt="Weather Tile" width="24%" />
+<img src="wear/src/test/screenshots/large/tile_hourly.png" alt="Next hours Tile" width="24%" />
+</p>
+
+- **App:** current conditions, the next 12 hours, the next 7 days, wind, rain, humidity and UV.
+- **Two Tiles:** *Weather* and *Next hours*.
+- **Complications** for your watch face: temperature and chance of rain.
+
+See [Install on a watch](#install-on-a-watch).
+
 ## How to use
 
 ### Install
@@ -121,6 +138,24 @@ Plus **quiet hours** (alerts arrive silently overnight, but amber and red warnin
 1. Open the **[latest release](https://github.com/visiuun/expressive-weather/releases/latest)** on your phone and download the `Expressive-Weather-x.y.z.apk` file.
 2. Open the downloaded file. If Android asks, allow your browser or file manager to **install unknown apps**.
 3. Tap **Install**.
+
+### Install on a watch
+
+The watch app has its own releases, named **[Expressive Weather for Wear OS](https://github.com/visiuun/expressive-weather/releases?q=Wear+OS&expanded=true)**. Install it from a computer with [adb](https://developer.android.com/tools/releases/platform-tools). Don't open the watch APK on your phone: it can replace the phone app.
+
+1. Download `Expressive-Weather-Wear-x.y.z.apk` to the computer. Connect the watch and the computer to the same Wi-Fi.
+2. On the watch, open **Settings**, find the **Build number** (usually under *System → About → Versions*) and tap it 7 times. **Developer options** then appears in Settings.
+3. In *Developer options*, turn on **Wireless debugging**, then tap **Pair new device**.
+4. On the computer, run these with the addresses and code the watch shows. The pairing address and the one on the main *Wireless debugging* screen have different port numbers.
+
+   ```bash
+   adb pair <pairing address:port>
+   adb connect <wireless debugging address:port>
+   adb -s <wireless debugging address:port> install -r Expressive-Weather-Wear-x.y.z.apk
+   ```
+5. Turn **Wireless debugging** off again when you're done.
+
+The watch app doesn't check for updates. To update it, install the newer APK the same way.
 
 ### First start
 
@@ -173,7 +208,7 @@ Nothing else is sent anywhere: the check is a single anonymous request to the pu
 | | |
 |---|---|
 | **Android** | 7.0 (API 24) and newer, tested up to Android 16 |
-| **Devices** | Phones, tablets and foldables (layouts adapt to wide screens) |
+| **Devices** | Phones, tablets and foldables (layouts adapt to wide screens), and Wear OS watches with the separate [watch app](#watch-app) |
 | **APK** | One universal APK for every CPU type (ARM, ARM64, x86, x86_64) |
 | **Google services** | Not needed |
 | **Widget previews** | Live previews in the widget picker on Android 15+ |
@@ -188,7 +223,7 @@ cd expressive-weather
 ./gradlew assembleRelease        # Windows: gradlew.bat assembleRelease
 ```
 
-The APK ends up in `app/build/outputs/apk/release/`. Or open the folder in **Android Studio** and press *Run*.
+The phone APK ends up in `app/build/outputs/apk/release/` and the watch APK in `wear/build/outputs/apk/release/`. Or open the folder in **Android Studio** and press *Run*.
 
 If you don't already have the Android SDK, install [Android Studio](https://developer.android.com/studio) or the command-line tools once and point `ANDROID_HOME` (or `sdk.dir` in `local.properties`) at it. Gradle fetches the platform version it needs by itself.
 
