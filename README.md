@@ -145,7 +145,7 @@ See [Install on a watch](#install-on-a-watch).
 
 The watch app has its own releases, named **[Expressive Weather for Wear OS](https://github.com/visiuun/expressive-weather/releases?q=Wear+OS&expanded=true)**. Install it from a computer with [adb](https://developer.android.com/tools/releases/platform-tools). Don't open the watch APK on your phone: it can replace the phone app.
 
-1. Download `Expressive-Weather-Wear-x.y.z.apk` to the computer. Connect the watch and the computer to the same Wi-Fi.
+1. Download `Expressive-Weather-Wear-x.y.z.zip` to the computer and unzip it. It holds the watch APK, zipped so that app stores and updaters on your phone never pick it up. Connect the watch and the computer to the same Wi-Fi.
 2. On the watch, open **Settings**, find the **Build number** (usually under *System → About → Versions*) and tap it 7 times. **Developer options** then appears in Settings.
 3. In *Developer options*, turn on **Wireless debugging**, then tap **Pair new device**.
 4. On the computer, run these with the addresses and code the watch shows. The pairing address and the one on the main *Wireless debugging* screen have different port numbers.
@@ -157,7 +157,7 @@ The watch app has its own releases, named **[Expressive Weather for Wear OS](htt
    ```
 5. Turn **Wireless debugging** off again when you're done.
 
-The watch app doesn't check for updates. To update it, install the newer APK the same way.
+The watch app doesn't check for updates. To update it, install the newer APK the same way. If you use its Tiles, remove them and add them again after updating to 1.12.0, so the new look shows up.
 
 ### First start
 
