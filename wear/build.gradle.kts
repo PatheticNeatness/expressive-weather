@@ -25,8 +25,8 @@ android {
         // Wear OS 3
         minSdk = 30
         targetSdk = 36
-        versionCode = providers.gradleProperty("appVersionCode").get().toInt()
-        versionName = providers.gradleProperty("appVersionName").get()
+        versionCode = providers.gradleProperty("wearVersionCode").get().toInt()
+        versionName = providers.gradleProperty("wearVersionName").get()
     }
 
     signingConfigs {
