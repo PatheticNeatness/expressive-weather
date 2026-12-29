@@ -1,9 +1,12 @@
 ## ColorOS-inspired widget fork
 
-Based on [Expressive Weather by visiuun](https://github.com/visiuun/expressive-weather) under CC BY-NC 4.0. This fork replaces all twelve original phone widgets with four resizable designs.
+Based on [Expressive Weather by visiuun](https://github.com/visiuun/expressive-weather) under CC BY-NC 4.0. This fork replaces all twelve original phone widgets with seven resizable designs.
 
 | Widget | Default grid | What it shows |
 | --- | --- | --- |
+| Pulse | 4 × 1 | Slim digital clock and current conditions |
+| Axis | 2 × 2 | Stacked hours and minutes beside the weather |
+| Vista | 4 × 2 | Clock, date, current conditions and the next few hours |
 | Mist | 2 × 2 | Temperature, conditions and daily range |
 | Ribbon | 4 × 1 | Slim capsule with current weather and city |
 | Drift | 4 × 2 | Upcoming hourly weather, up to six hours |
@@ -11,7 +14,11 @@ Based on [Expressive Weather by visiuun](https://github.com/visiuun/expressive-w
 
 [Download the latest phone APK](https://github.com/PatheticNeatness/expressive-weather/releases/latest). Expressive Weather Minimal uses `dev.vis.weather.minimal` and can coexist with upstream. Open the app and load a forecast before adding a widget.
 
-**Settings → Widgets** controls all four designs. Glass background uses a translucent gradient and a fine reflective rim. Switch it off for fully transparent widgets. Choose dark text and symbols for light wallpaper. The app does not read or blur your wallpaper.
+**Settings → Widgets → Individual transparency** lists each placed widget, including copies. Set 100% for no background or use **Use default** to follow the glass background switch. On compatible launchers, long-press a widget and choose Edit to adjust it directly. The glass uses a translucent gradient and reflective rim without reading your wallpaper.
+
+**Clock and weather** uses the phone’s live clock. Choose bold, light or monospaced digits, optional red 1s in the hours, date visibility and the app’s time format. The accent may lag at an hour change if the system delays alarms. Select wind, precipitation probability, daily snowfall, humidity or no extra line. Resize the widget for extra details.
+
+**Weather icons** supports the current app style, one-colour glyphs and outlines in three sizes. Outline mode includes a wind symbol for breezy conditions from 35 km/h under clear or cloudy skies. The city switch hides the place name on the widgets.
 
 **Settings → Updates** checks this fork for new versions. Install 1.13.0 manually if you are upgrading from a preview build that checked the upstream repository.
 

@@ -1,0 +1,29 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layoutDirection="ltr">
+    <TextClock
+        android:id="@+id/dial_pair"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-light"
+        android:textStyle="normal"
+        android:format12Hour="HH"
+        android:format24Hour="HH"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textSize="40dp" />
+    <TextClock
+        android:id="@+id/dial_first"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-light"
+        android:textStyle="normal"
+        android:format12Hour="HH"
+        android:format24Hour="HH"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:maxLength="1"
+        android:importantForAccessibility="no"
+        android:textSize="40dp" />
+</FrameLayout>

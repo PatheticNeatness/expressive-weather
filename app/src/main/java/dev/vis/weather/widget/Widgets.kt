@@ -11,6 +11,8 @@ abstract class WeatherWidgetReceiver : GlanceAppWidgetReceiver() {
     }
 }
 
-val widgetReceivers = listOf(
-    MistWidgetReceiver::class, RibbonWidgetReceiver::class, DriftWidgetReceiver::class, DewWidgetReceiver::class,
+val widgetProviders = listOf(
+    PulseWidgetReceiver(), AxisWidgetReceiver(), VistaWidgetReceiver(),
+    MistWidgetReceiver(), RibbonWidgetReceiver(), DriftWidgetReceiver(), DewWidgetReceiver(),
 )
+val widgetReceivers = widgetProviders.map { it::class }

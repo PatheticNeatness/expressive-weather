@@ -77,6 +77,7 @@ class WData(
 
     /** The cached "current" block goes stale; after an hour fall back to the hourly forecast. */
     private val live = nowSec - f.current.time < 3600 || hours.isEmpty()
+    val wind = if (live) f.current.windSpeed else hours.first().windSpeed
     val temp = if (live) f.current.temp else hours.first().temp
     val feels = if (live) f.current.feelsLike else hours.first().feelsLike
     val code = if (live) f.current.code else hours.first().code
@@ -108,10 +109,13 @@ abstract class WeatherWidget(private val previewSize: DpSize) : GlanceAppWidget(
             val stamp = st[WidgetKeys.STAMP] ?: 0L
             val model = remember(pinned, stamp) { WidgetRepo.model(context, pinned) }
             val busy = st[WidgetKeys.BUSY] == true
-            CompositionLocalProvider(LocalWidgetSettings provides (model?.settings ?: Prefs(context).settings.value)) {
+            val settings = model?.settings ?: Prefs(context).settings.value
+            val transparency = st[WidgetKeys.TRANSPARENCY] ?: if (settings.widgetGlass) DEFAULT_TRANSPARENCY else 100
+            CompositionLocalProvider(LocalWidgetSettings provides settings, LocalTransparency provides transparency) {
                 val f = model?.forecast
                 when {
                     model == null -> Empty(context.getString(R.string.w_pick_location), actionStartActivity(WidgetLinks.open(context, null)))
+                    f == null && !settings.widgetCity -> Empty("—°", actionRunCallback<RefreshAction>(), busy)
                     f == null -> Empty(context.getString(if (busy) R.string.w_loading_place else R.string.w_tap_to_load_place, model.place.name), actionRunCallback<RefreshAction>(), busy)
                     else -> Body { Content(WData(model, f, busy, st[WidgetKeys.TAB] ?: 0, st[WidgetKeys.PAGE] ?: 0, st)) }
                 }
@@ -193,13 +197,18 @@ fun WIcon(
     code: Int, isDay: Boolean, size: Dp, s: Settings,
     modifier: GlanceModifier = GlanceModifier,
     monoTint: ColorProvider = ink,
+    wind: Double = Double.NaN,
 ) {
-    val mono = s.monoIcons
-    val bmp = WidgetArt.weather(LocalContext.current, s.iconPack, code, isDay, dp2px(size).coerceAtMost(256), mono)
-    Image(
-        ImageProvider(bmp), WeatherInfo.describe(code, isDay), modifier.size(size),
-        colorFilter = if (mono) ColorFilter.tint(monoTint) else null,
-    )
+    val outline = s.widgetIconStyle == 2
+    val mono = outline || s.widgetIconStyle == 1 || (s.widgetIconStyle == 0 && s.monoIcons)
+    val actual = size * when (s.widgetIconSize) { 0 -> .72f; 2 -> 1.12f; else -> .93f }
+    val pixels = dp2px(actual).coerceIn(20, 256)
+    val bmp = if (outline) lineIcon(code, isDay, pixels, wind)
+        else WidgetArt.weather(LocalContext.current, s.iconPack, code, isDay, pixels, mono)
+    Box(modifier.size(if (actual > size) actual else size), contentAlignment = Alignment.Center) {
+        Image(ImageProvider(bmp), WeatherInfo.describe(code, isDay), GlanceModifier.size(actual),
+            colorFilter = if (mono) ColorFilter.tint(monoTint) else null)
+    }
 }
 
 @Composable

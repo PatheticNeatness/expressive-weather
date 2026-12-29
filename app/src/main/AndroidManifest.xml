@@ -305,5 +305,48 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_dew" />
         </receiver>
+        <activity
+            android:name=".widget.GlassConfigActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity="">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+        <receiver android:name=".widget.ClockAccentReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name=".widget.PulseWidgetReceiver"
+            android:exported="true"
+            android:label="@string/minimal_pulse">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_pulse" />
+        </receiver>
+        <receiver
+            android:name=".widget.AxisWidgetReceiver"
+            android:exported="true"
+            android:label="@string/minimal_axis">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_axis" />
+        </receiver>
+        <receiver
+            android:name=".widget.VistaWidgetReceiver"
+            android:exported="true"
+            android:label="@string/minimal_vista">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_vista" />
+        </receiver>
     </application>
 </manifest>

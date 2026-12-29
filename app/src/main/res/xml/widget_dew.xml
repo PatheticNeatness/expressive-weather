@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="dev.vis.weather.widget.GlassConfigActivity"
+    android:widgetFeatures="reconfigurable|configuration_optional"
     android:description="@string/minimal_dew_desc"
     android:initialLayout="@layout/glance_default_loading_layout"
     android:minWidth="40dp"

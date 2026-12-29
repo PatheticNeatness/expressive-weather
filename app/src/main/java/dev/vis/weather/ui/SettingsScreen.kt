@@ -281,12 +281,58 @@ fun WidgetsScreen(settings: Settings, update: ((Settings) -> Settings) -> Unit, 
             Group(stringResource(R.string.s_widgets_display), w) {
                 SwitchItem(
                     stringResource(R.string.minimal_glass), stringResource(R.string.minimal_glass_desc),
-                    Icons.Rounded.Widgets, MaterialShapes.Cookie9Sided, 0, 2, settings.widgetGlass,
+                    Icons.Rounded.Widgets, MaterialShapes.Cookie9Sided, 0, 3, settings.widgetGlass,
                 ) { v -> update { it.copy(widgetGlass = v) } }
                 SwitchItem(
                     stringResource(R.string.minimal_dark_ink), stringResource(R.string.minimal_dark_ink_desc),
-                    Icons.Rounded.DarkMode, MaterialShapes.Cookie4Sided, 1, 2, settings.widgetDarkInk,
+                    Icons.Rounded.DarkMode, MaterialShapes.Cookie4Sided, 1, 3, settings.widgetDarkInk,
                 ) { v -> update { it.copy(widgetDarkInk = v) } }
+                SwitchItem(stringResource(R.string.glass_city), null, Icons.Rounded.NearMe,
+                    MaterialShapes.Circle, 2, 3, settings.widgetCity) { v -> update { it.copy(widgetCity = v) } }
+            }
+        }
+        item {
+            Group(stringResource(R.string.glass_placed), w) {
+                dev.vis.weather.widget.PlacedWidgets(settings.widgetGlass)
+            }
+        }
+        item {
+            Group(stringResource(R.string.glass_clock), w) {
+                dev.vis.weather.widget.WidgetStylePreview(settings)
+                val fonts = listOf(stringResource(R.string.glass_bold), stringResource(R.string.glass_thin), stringResource(R.string.glass_mono))
+                ChoiceItem(stringResource(R.string.glass_font), Icons.Rounded.Schedule, MaterialShapes.Circle,
+                    0, 4, fonts.indices.toList(), settings.clockFont, { fonts[it] }) { v -> update { it.copy(clockFont = v) } }
+                SwitchItem(stringResource(R.string.glass_red), null, Icons.Rounded.Palette,
+                    MaterialShapes.Gem, 1, 4, settings.clockRed) { v -> update { it.copy(clockRed = v) } }
+                SwitchItem(stringResource(R.string.glass_date), null, Icons.Rounded.Schedule,
+                    MaterialShapes.Flower, 2, 4, settings.clockDate) { v -> update { it.copy(clockDate = v) } }
+                SwitchItem(stringResource(R.string.glass_24), null, Icons.Rounded.Schedule,
+                    MaterialShapes.Circle, 3, 4, settings.use24h) { v -> update { it.copy(use24h = v) } }
+            }
+        }
+        item {
+            Group(stringResource(R.string.glass_icons), w) {
+                val styles = listOf(stringResource(R.string.glass_follow), stringResource(R.string.glass_single), stringResource(R.string.glass_lines))
+                val sizes = listOf(stringResource(R.string.glass_small), stringResource(R.string.glass_medium), stringResource(R.string.glass_large))
+                ChoiceItem(stringResource(R.string.glass_icons), Icons.Rounded.WbCloudy, MaterialShapes.Circle,
+                    0, 3, styles.indices.toList(), settings.widgetIconStyle, { styles[it] }) { v -> update { it.copy(widgetIconStyle = v) } }
+                ChoiceItem(stringResource(R.string.glass_size), Icons.Rounded.Palette, MaterialShapes.Gem,
+                    1, 3, sizes.indices.toList(), settings.widgetIconSize, { sizes[it] }) { v -> update { it.copy(widgetIconSize = v) } }
+                val details = listOf(R.string.glass_wind, R.string.glass_rain, R.string.glass_snow,
+                    R.string.glass_humidity, R.string.glass_none)
+                var expanded by remember { mutableStateOf(false) }
+                ItemSurface(2, 3, onClick = { expanded = true }) {
+                    Column(Modifier.padding(16.dp)) {
+                        Text(stringResource(R.string.glass_detail), style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(details[settings.widgetDetail.coerceIn(0, 4)]), color = MaterialTheme.colorScheme.primary)
+                        androidx.compose.material3.DropdownMenu(expanded, { expanded = false }) {
+                            details.forEachIndexed { index, label ->
+                                androidx.compose.material3.DropdownMenuItem(text = { Text(stringResource(label)) },
+                                    onClick = { expanded = false; update { it.copy(widgetDetail = index) } })
+                            }
+                        }
+                    }
+                }
             }
         }
         item {
@@ -345,6 +391,9 @@ private fun openAppDetails(context: Context) {
 }
 
 private val widgetDescriptions: Map<Int, Int> = mapOf(
+    R.string.minimal_pulse to R.string.minimal_pulse_desc,
+    R.string.minimal_axis to R.string.minimal_axis_desc,
+    R.string.minimal_vista to R.string.minimal_vista_desc,
     R.string.minimal_mist to R.string.minimal_mist_desc,
     R.string.minimal_ribbon to R.string.minimal_ribbon_desc,
     R.string.minimal_drift to R.string.minimal_drift_desc,
@@ -441,6 +490,9 @@ private fun SwitchItem(
 }
 
 private val pinnableWidgets: List<Pair<Int, Class<*>>> = listOf(
+    R.string.minimal_pulse to dev.vis.weather.widget.PulseWidgetReceiver::class.java,
+    R.string.minimal_axis to dev.vis.weather.widget.AxisWidgetReceiver::class.java,
+    R.string.minimal_vista to dev.vis.weather.widget.VistaWidgetReceiver::class.java,
     R.string.minimal_mist to dev.vis.weather.widget.MistWidgetReceiver::class.java,
     R.string.minimal_ribbon to dev.vis.weather.widget.RibbonWidgetReceiver::class.java,
     R.string.minimal_drift to dev.vis.weather.widget.DriftWidgetReceiver::class.java,

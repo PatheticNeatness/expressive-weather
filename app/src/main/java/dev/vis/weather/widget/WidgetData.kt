@@ -42,6 +42,7 @@ import java.util.concurrent.TimeUnit
 object WidgetKeys {
     /** Place key pinned to this widget; absent / "" = follow the app's selected location. */
     val PLACE = stringPreferencesKey("place")
+    val TRANSPARENCY = intPreferencesKey("glass_transparency")
     val TAB = intPreferencesKey("tab")
     val PAGE = intPreferencesKey("page")
     val BUSY = booleanPreferencesKey("busy")
@@ -108,6 +109,7 @@ object WidgetRepo {
 object WidgetUpdater {
     val widgets: List<GlanceAppWidget>
         get() = listOf(
+            PulseWidget(), AxisWidget(), VistaWidget(),
             MistWidget(), RibbonWidget(), DriftWidget(), DewWidget(),
         )
 
@@ -120,6 +122,7 @@ object WidgetUpdater {
 
     /** Re-render every widget from the cache (after the app fetched data or settings changed). */
     suspend fun updateAll(context: Context, busy: Boolean? = null) {
+        ClockAccentReceiver.schedule(context)
         val now = System.currentTimeMillis()
         for ((w, id) in ids(context)) runCatching {
             updateAppWidgetState(context, id) { p ->

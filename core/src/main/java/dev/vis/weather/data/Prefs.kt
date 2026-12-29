@@ -73,6 +73,13 @@ class Prefs(context: Context) {
             localCorrection = sp.getBoolean("local_correction", d.localCorrection),
             showDataSource = sp.getBoolean("show_source", d.showDataSource),
             widgetUpdateTime = sp.getBoolean("widget_update_time", d.widgetUpdateTime),
+            widgetCity = sp.getBoolean("widget_city", d.widgetCity),
+            clockFont = sp.getInt("clock_font", d.clockFont),
+            clockRed = sp.getBoolean("clock_red", d.clockRed),
+            clockDate = sp.getBoolean("clock_date", d.clockDate),
+            widgetIconStyle = sp.getInt("widget_icon_style", d.widgetIconStyle),
+            widgetIconSize = sp.getInt("widget_icon_size", d.widgetIconSize),
+            widgetDetail = sp.getInt("widget_detail", d.widgetDetail),
             widgetGlass = sp.getBoolean("widget_glass", d.widgetGlass),
             widgetDarkInk = sp.getBoolean("widget_dark_ink", d.widgetDarkInk),
             widgetBlack = sp.getBoolean("widget_black", d.widgetBlack),
@@ -122,6 +129,13 @@ class Prefs(context: Context) {
             putBoolean("local_correction", s.localCorrection)
             putBoolean("show_source", s.showDataSource)
             putBoolean("widget_update_time", s.widgetUpdateTime)
+            putBoolean("widget_city", s.widgetCity)
+            putInt("clock_font", s.clockFont)
+            putBoolean("clock_red", s.clockRed)
+            putBoolean("clock_date", s.clockDate)
+            putInt("widget_icon_style", s.widgetIconStyle)
+            putInt("widget_icon_size", s.widgetIconSize)
+            putInt("widget_detail", s.widgetDetail)
             putBoolean("widget_glass", s.widgetGlass)
             putBoolean("widget_dark_ink", s.widgetDarkInk)
             putBoolean("widget_black", s.widgetBlack)
@@ -214,6 +228,7 @@ private val SETTING_KEYS = listOf(
     "show_wet_bulb", "daily_days", "card_order", "hidden_cards", "tile_order", "hidden_tiles",
     "map_auto_hide", "temp", "wind", "precip", "pressure", "distance",
     "24h", "forecast_model", "local_correction", "show_source", "widget_update_time", "widget_black", "widget_glass", "widget_dark_ink",
+    "widget_city", "clock_font", "clock_red", "clock_date", "widget_icon_style", "widget_icon_size", "widget_detail",
     "auto_update",
 )
 

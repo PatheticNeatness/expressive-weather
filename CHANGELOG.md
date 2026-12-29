@@ -2,6 +2,12 @@
 
 What's new in every version of Expressive Weather, newest first. The app shows this same list in **Settings → Updates → What's new**.
 
+## 1.14.0 (2026-12-29)
+
+- Added Pulse, Axis and Vista clock widgets with live time, weather and optional red hour digits.
+- Set glass transparency independently on every home screen widget, including duplicate copies.
+- Choose clock lettering, city visibility, date, icon style and size, and weather details in Settings → Widgets.
+
 ## 1.13.0 (2026-12-29)
 
 - Added Dew, a home screen widget that fits an icon-sized space. Resize it into a horizontal capsule or a larger tile with conditions.
