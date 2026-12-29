@@ -81,4 +81,4 @@ class MainActivity : ComponentActivity() {
 }
 
 /** Shared-prefs key recording which app version published the widget picker previews (bumped when widget designs change). */
-private const val PREVIEWS_KEY = "widget_previews_v3"
+private const val PREVIEWS_KEY = "widget_previews_v4"

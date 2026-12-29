@@ -414,5 +414,49 @@
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
         </activity>
+        <receiver
+            android:name=".widget.MistWidgetReceiver"
+            android:exported="true"
+            android:label="@string/minimal_mist">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_mist" />
+        </receiver>
+        <receiver
+            android:name=".widget.RibbonWidgetReceiver"
+            android:exported="true"
+            android:label="@string/minimal_ribbon">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_ribbon" />
+        </receiver>
+        <receiver
+            android:name=".widget.DriftWidgetReceiver"
+            android:exported="true"
+            android:label="@string/minimal_drift">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_drift" />
+        </receiver>
+        <receiver
+            android:name=".widget.LockWidgetReceiver"
+            android:exported="true"
+            android:label="@string/minimal_lock">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_lock" />
+        </receiver>
     </application>
 </manifest>

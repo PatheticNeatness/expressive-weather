@@ -1,0 +1,10 @@
+<resources>
+    <string name="minimal_mist">Mist</string>
+    <string name="minimal_mist_desc">Current conditions and daily range on a soft tinted square.</string>
+    <string name="minimal_ribbon">Ribbon</string>
+    <string name="minimal_ribbon_desc">A slim strip with temperature, location and conditions.</string>
+    <string name="minimal_drift">Drift</string>
+    <string name="minimal_drift_desc">An airy timeline of upcoming hours and temperatures.</string>
+    <string name="minimal_lock">Lock weather</string>
+    <string name="minimal_lock_desc">Compact weather without a location label. Requires a compatible lock screen.</string>
+</resources>

@@ -108,6 +108,7 @@ object WidgetRepo {
 object WidgetUpdater {
     val widgets: List<GlanceAppWidget>
         get() = listOf(
+            MistWidget(), RibbonWidget(), DriftWidget(), LockWidget(),
             NowWidget(), HourlyWidget(), DailyWidget(), ForecastWidget(), ClockWidget(),
             DetailsWidget(), RainWidget(), SunMoonWidget(), AirWidget(), ShapeWidget(), StackWidget(), DataTileWidget(),
         )

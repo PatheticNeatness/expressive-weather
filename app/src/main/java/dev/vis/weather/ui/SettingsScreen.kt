@@ -347,6 +347,10 @@ private fun openAppDetails(context: Context) {
 }
 
 private val widgetDescriptions: Map<Int, Int> = mapOf(
+    R.string.minimal_mist to R.string.minimal_mist_desc,
+    R.string.minimal_ribbon to R.string.minimal_ribbon_desc,
+    R.string.minimal_drift to R.string.minimal_drift_desc,
+    R.string.minimal_lock to R.string.minimal_lock_desc,
     R.string.s_widget_now to R.string.s_widget_now_desc,
     R.string.s_widget_hourly to R.string.s_widget_hourly_desc,
     R.string.s_widget_daily to R.string.s_widget_daily_desc,
@@ -451,6 +455,10 @@ private fun SwitchItem(
 }
 
 private val pinnableWidgets: List<Pair<Int, Class<*>>> = listOf(
+    R.string.minimal_mist to dev.vis.weather.widget.MistWidgetReceiver::class.java,
+    R.string.minimal_ribbon to dev.vis.weather.widget.RibbonWidgetReceiver::class.java,
+    R.string.minimal_drift to dev.vis.weather.widget.DriftWidgetReceiver::class.java,
+    R.string.minimal_lock to dev.vis.weather.widget.LockWidgetReceiver::class.java,
     R.string.s_widget_now to NowWidgetReceiver::class.java,
     R.string.s_widget_hourly to HourlyWidgetReceiver::class.java,
     R.string.s_widget_daily to DailyWidgetReceiver::class.java,

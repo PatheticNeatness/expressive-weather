@@ -130,6 +130,7 @@ abstract class WeatherWidget(private val previewSize: DpSize = PreviewSizes.SMAL
 
     /** False for widgets that draw their own floating panes instead of one rounded card. */
     open val framed: Boolean = true
+    open val hideLocation: Boolean = false
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         WidgetRepo.pinIfNew(context, id)
@@ -143,6 +144,9 @@ abstract class WeatherWidget(private val previewSize: DpSize = PreviewSizes.SMAL
             WidgetTheme(model?.settings ?: Prefs(context).settings.value) {
                 val f = model?.forecast
                 when {
+                    hideLocation && model?.forecast == null -> Body {
+                        LockPlaceholder(actionStartActivity(WidgetLinks.open(context, null)))
+                    }
                     model == null -> Empty(context.getString(R.string.w_pick_location), actionStartActivity(WidgetLinks.open(context, null)))
                     f == null -> Empty(context.getString(if (busy) R.string.w_loading_place else R.string.w_tap_to_load_place, model.place.name), actionRunCallback<RefreshAction>(), busy)
                     else -> Body { Content(WData(model, f, busy, st[WidgetKeys.TAB] ?: 0, st[WidgetKeys.PAGE] ?: 0, st)) }

@@ -839,6 +839,7 @@ class StackWidgetReceiver : WeatherWidgetReceiver() { override val glanceAppWidg
 class DataTileWidgetReceiver : WeatherWidgetReceiver() { override val glanceAppWidget: GlanceAppWidget = DataTileWidget() }
 
 val widgetReceivers = listOf(
+    MistWidgetReceiver::class, RibbonWidgetReceiver::class, DriftWidgetReceiver::class, LockWidgetReceiver::class,
     NowWidgetReceiver::class, HourlyWidgetReceiver::class, DailyWidgetReceiver::class, ForecastWidgetReceiver::class,
     ClockWidgetReceiver::class, DetailsWidgetReceiver::class, RainWidgetReceiver::class, SunMoonWidgetReceiver::class,
     AirWidgetReceiver::class, ShapeWidgetReceiver::class, StackWidgetReceiver::class, DataTileWidgetReceiver::class,

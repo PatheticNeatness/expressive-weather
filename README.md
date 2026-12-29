@@ -1,3 +1,20 @@
+## ColorOS-inspired widget fork
+
+Based on [Expressive Weather by visiuun](https://github.com/visiuun/expressive-weather) under CC BY-NC 4.0. This fork adds four resizable widgets to the Android phone app. The release badges below refer to upstream builds without these additions.
+
+| Widget | Default grid | What it shows |
+| --- | --- | --- |
+| Mist | 2 × 2 | Day or night tint, temperature and daily range |
+| Ribbon | 4 × 1 | Slim capsule with current weather and city |
+| Drift | 4 × 2 | Upcoming hourly weather, up to six hours |
+| Lock weather | 2 × 1 | Temperature and icon with no city name |
+
+Build with `./gradlew :app:assembleDebug` or download the phone artifact from a successful [fork build](https://github.com/PatheticNeatness/expressive-weather/actions). Open the app and load a forecast before adding widgets. The home picker and in-app pin buttons add home widgets.
+
+For the lock screen, edit a supported lock-screen theme and look for **Lock weather** in its widget picker. The tile uses Android’s standard keyguard category and normal unlock flow. OPPO controls which providers appear. Compatibility with the ColorOS 17 theme picker is unverified. If absent, the same tile is available on the home screen.
+
+---
+
 <div align="center">
 
 <img src="docs/icon.svg" width="128" alt="Expressive Weather icon" />
