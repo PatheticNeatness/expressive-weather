@@ -37,6 +37,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Install the fork alongside the upstream release without replacing its data.
+            applicationIdSuffix = ".minimal"
+            versionNameSuffix = "-minimal"
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true

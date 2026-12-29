@@ -40,7 +40,7 @@ private fun Surface(action: Action, color: ColorProvider, pill: Boolean, content
 @Composable
 fun LockPlaceholder(action: Action) {
     Surface(action, glass, true) {
-        Txt(wStr(R.string.minimal_lock), 12.sp, white)
+        Txt(if (LocalSize.current.width < 105.dp) "—°" else wStr(R.string.minimal_lock), 12.sp, white)
     }
 }
 
@@ -64,13 +64,14 @@ private fun Capsule(d: WData, locked: Boolean = false) {
     val icon = min(min(h * 0.65f, w * 0.29f), 44.dp)
     val color = if (locked) white else ink
     val details = w >= 210.dp
+    val numberWidth = if (w < 70.dp) (w - 8.dp).coerceAtLeast(1.dp) else min(w * 0.46f, 84.dp)
     Surface(openApp(d), if (locked) glass else frost, true) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (w >= 70.dp) {
-                WIcon(d.code, d.isDay, icon, d.s)
+                WIcon(d.code, d.isDay, icon, d.s, monoTint = color)
                 Spacer(GlanceModifier.width(5.dp))
             }
-            Num(d.fmt.temp(d.temp), min(h * 0.58f, 38.dp), color, min(w * 0.46f, 84.dp))
+            Num(d.fmt.temp(d.temp), min(h * 0.58f, 38.dp), color, numberWidth)
             if (details) {
                 Spacer(GlanceModifier.width(12.dp))
                 Column(GlanceModifier.width(w - 156.dp)) {
@@ -94,7 +95,7 @@ class MistWidget : MinimalWidget(DpSize(164.dp, 164.dp)) {
             Column(GlanceModifier.fillMaxSize().padding(12.dp)) {
                 Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Txt(d.model.place.name, 13.sp, ink, modifier = GlanceModifier.defaultWeight())
-                    WIcon(d.code, d.isDay, min(h * 0.24f, 46.dp), d.s)
+                    WIcon(d.code, d.isDay, min(h * 0.24f, 46.dp), d.s, monoTint = ink)
                 }
                 Fill()
                 Num(d.fmt.temp(d.temp), min(h * 0.36f, 80.dp), ink, w - 24.dp)
@@ -128,7 +129,7 @@ class DriftWidget : MinimalWidget(DpSize(336.dp, 148.dp)) {
                     upcoming.forEach { hour ->
                         Column(GlanceModifier.defaultWeight(), horizontalAlignment = Alignment.CenterHorizontally) {
                             Txt(d.fmt.hour(hour.time), 11.sp, secondary)
-                            WIcon(hour.code, hour.isDay, min(h * 0.3f, 38.dp), d.s)
+                            WIcon(hour.code, hour.isDay, min(h * 0.3f, 38.dp), d.s, monoTint = ink)
                             Num(d.fmt.temp(hour.temp), 18.dp, ink, (w - 24.dp) / upcoming.size - 4.dp)
                         }
                     }

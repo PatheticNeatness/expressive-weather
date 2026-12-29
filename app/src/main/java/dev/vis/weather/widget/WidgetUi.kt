@@ -301,12 +301,16 @@ fun TimeNum(d: WData, epoch: Long, size: Dp, color: ColorProvider = GlanceTheme.
 }
 
 @Composable
-fun WIcon(code: Int, isDay: Boolean, size: Dp, s: Settings, modifier: GlanceModifier = GlanceModifier) {
+fun WIcon(
+    code: Int, isDay: Boolean, size: Dp, s: Settings,
+    modifier: GlanceModifier = GlanceModifier,
+    monoTint: ColorProvider = GlanceTheme.colors.onSurface,
+) {
     val mono = s.monoIcons
     val bmp = WidgetArt.weather(LocalContext.current, s.iconPack, code, isDay, dp2px(size).coerceAtMost(256), mono)
     Image(
         ImageProvider(bmp), WeatherInfo.describe(code, isDay), modifier.size(size),
-        colorFilter = if (mono) ColorFilter.tint(GlanceTheme.colors.onSurface) else null,
+        colorFilter = if (mono) ColorFilter.tint(monoTint) else null,
     )
 }
 
