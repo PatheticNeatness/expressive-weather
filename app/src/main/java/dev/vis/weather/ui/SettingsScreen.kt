@@ -174,9 +174,16 @@ fun SettingsScreen(
         item {
             Group(stringResource(R.string.s_group_updates), w) {
                 SwitchItem(
-                    stringResource(R.string.s_auto_update), stringResource(R.string.s_auto_update_sub),
-                    Icons.Rounded.Widgets, MaterialShapes.Cookie9Sided, 0, 3, settings.autoUpdate,
-                ) { v -> update { it.copy(autoUpdate = v) } }
+                    stringResource(R.string.s_auto_update), stringResource(R.string.minimal_updates),
+                    Icons.Rounded.Update, MaterialShapes.Cookie9Sided, 0, 4, settings.autoUpdate,
+                ) { v -> update { it.copy(autoUpdate = v, autoInstall = v && it.autoInstall) } }
+                SwitchItem(
+                    stringResource(R.string.minimal_auto_install), stringResource(R.string.minimal_install_hint),
+                    Icons.Rounded.SystemUpdate, MaterialShapes.Circle, 1, 4, settings.autoInstall,
+                ) { v ->
+                    update { it.copy(autoUpdate = v || it.autoUpdate, autoInstall = v) }
+                    if (v && !Updater.canInstall(context)) Updater.openInstallPermissionSettings(context)
+                }
                 val r = updates.release
                 val progress = updates.progress
                 val status = when {
@@ -187,10 +194,10 @@ fun SettingsScreen(
                 }
                 ActionItem(
                     if (r != null) stringResource(R.string.s_update_install, r.version) else stringResource(R.string.s_update_check), status,
-                    Icons.Rounded.SystemUpdate, MaterialShapes.Flower, 1, 3,
+                    Icons.Rounded.SystemUpdate, MaterialShapes.Flower, 2, 4,
                 ) { if (r != null) onInstallUpdate() else onCheckUpdates() }
                 dev.vis.weather.ui.components.SettingsAction(
-                    stringResource(R.string.s_changelog), stringResource(R.string.s_changelog_sub), Icons.Rounded.NewReleases, MaterialShapes.Sunny, 2, 3, chevron = true,
+                    stringResource(R.string.s_changelog), stringResource(R.string.s_changelog_sub), Icons.Rounded.NewReleases, MaterialShapes.Sunny, 3, 4, chevron = true,
                 ) { onOpen(SettingsPage.CHANGELOG) }
             }
         }
@@ -341,7 +348,7 @@ private val widgetDescriptions: Map<Int, Int> = mapOf(
     R.string.minimal_mist to R.string.minimal_mist_desc,
     R.string.minimal_ribbon to R.string.minimal_ribbon_desc,
     R.string.minimal_drift to R.string.minimal_drift_desc,
-    R.string.minimal_lock to R.string.minimal_lock_desc,
+    R.string.minimal_dew to R.string.minimal_dew_desc,
 )
 
 @Composable
@@ -437,7 +444,7 @@ private val pinnableWidgets: List<Pair<Int, Class<*>>> = listOf(
     R.string.minimal_mist to dev.vis.weather.widget.MistWidgetReceiver::class.java,
     R.string.minimal_ribbon to dev.vis.weather.widget.RibbonWidgetReceiver::class.java,
     R.string.minimal_drift to dev.vis.weather.widget.DriftWidgetReceiver::class.java,
-    R.string.minimal_lock to dev.vis.weather.widget.LockWidgetReceiver::class.java,
+    R.string.minimal_dew to dev.vis.weather.widget.DewWidgetReceiver::class.java,
 )
 
 private val widgetShapes = listOf(

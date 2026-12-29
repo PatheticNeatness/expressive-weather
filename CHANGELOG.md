@@ -2,6 +2,12 @@
 
 What's new in every version of Expressive Weather, newest first. The app shows this same list in **Settings → Updates → What's new**.
 
+## 1.13.0 (2026-12-29)
+
+- Added Dew, a home screen widget that fits an icon-sized space. Resize it into a horizontal capsule or a larger tile with conditions.
+- Choose glass or fully transparent backgrounds under Settings → Widgets. Removed the dedicated lock screen tile.
+- Update checks now use PatheticNeatness/expressive-weather. Enable automatic installation on unmetered connections under Settings → Updates.
+
 ## 1.12.0-glass (2026-12-29)
 
 - Replaced the original phone widgets with Mist, Ribbon, Drift and Lock weather.

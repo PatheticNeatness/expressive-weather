@@ -5,11 +5,14 @@
     <string name="minimal_ribbon_desc">Температура, город и погода в одной строке.</string>
     <string name="minimal_drift">Горизонт</string>
     <string name="minimal_drift_desc">Почасовой прогноз на ближайшие часы.</string>
-    <string name="minimal_lock">Погода на экране блокировки</string>
-    <string name="minimal_lock_desc">Компактный виджет без названия города. Доступность на экране блокировки зависит от устройства.</string>
+    <string name="minimal_dew">Роса</string>
+    <string name="minimal_dew_desc">Температура и значок погоды в одной ячейке. Растяните виджет, чтобы увидеть больше.</string>
+    <string name="minimal_updates">Проверять новые версии в PatheticNeatness/expressive-weather при открытии приложения.</string>
+    <string name="minimal_auto_install">Устанавливать обновления</string>
+    <string name="minimal_install_hint">Автоматически загружать и устанавливать обновления в сети без тарификации. Android может запросить подтверждение.</string>
     <string name="minimal_glass">Стеклянный фон</string>
     <string name="minimal_glass_desc">Выключите, чтобы сделать фон всех четырёх виджетов полностью прозрачным.</string>
     <string name="minimal_dark_ink">Тёмный текст и значки</string>
     <string name="minimal_dark_ink_desc">Для светлых обоев.</string>
-    <string name="minimal_hint">Перед добавлением виджета загрузите прогноз. Чтобы изменить размер, нажмите и удерживайте виджет. Доступность на экране блокировки зависит от устройства.</string>
+    <string name="minimal_hint">Перед добавлением виджета загрузите прогноз. Чтобы изменить размер, нажмите и удерживайте виджет.</string>
 </resources>

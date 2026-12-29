@@ -51,6 +51,10 @@ private fun glassPane(width: Int, height: Int, radius: Int, light: Boolean): Bit
         else intArrayOf(0x485C748B, 0x5C0E1828, 0x46324458)
     paint.shader = LinearGradient(0f, 0f, w * .28f, h.toFloat(), tint, null, Shader.TileMode.CLAMP)
     canvas.drawRoundRect(rect, r, r, paint)
+    // A soft top-left reflection keeps the wallpaper visible through the centre.
+    paint.shader = android.graphics.RadialGradient(w * .24f, -h * .18f,
+        minOf(w, h) * .78f, 0x40FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP)
+    canvas.drawRoundRect(rect, r, r, paint)
     paint.style = Paint.Style.STROKE
     paint.strokeWidth = stroke
     paint.shader = LinearGradient(0f, 0f, w.toFloat(), h.toFloat(),
@@ -82,12 +86,39 @@ internal fun Surface(action: Action, pill: Boolean, content: @Composable () -> U
     }
 }
 
-// No place, clock or controls. Keep the whole capsule a single normal app launch.
-class LockWidget : MinimalWidget(DpSize(144.dp, 52.dp)) {
-    override val hideLocation = true
-
+/** Single-cell weather lens. A wide slot becomes a compact two-part capsule. */
+class DewWidget : MinimalWidget(DpSize(84.dp, 84.dp)) {
     @Composable
-    override fun Content(d: WData) = Capsule(d, locked = true)
+    override fun Content(d: WData) {
+        val w = LocalSize.current.width
+        val h = LocalSize.current.height
+        val side = min(w, h)
+        val wide = w >= h * 1.55f && w >= 78.dp
+        val expanded = h >= 126.dp && w >= 112.dp
+        val temp = d.fmt.temp(d.temp)
+        Surface(openApp(d), pill = !expanded) {
+            if (wide) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    WIcon(d.code, d.isDay, min(side * .56f, 48.dp), d.s, monoTint = ink)
+                    Spacer(GlanceModifier.width(4.dp))
+                    Num(temp, min(side * .48f, 40.dp), ink, w * .46f)
+                }
+            } else {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    if (side >= 46.dp) {
+                        WIcon(d.code, d.isDay, min(side * .39f, 60.dp), d.s, monoTint = ink)
+                        Spacer(GlanceModifier.height(2.dp))
+                    }
+                    Num(temp, min(side * .36f, 56.dp), ink, w * .71f)
+                    if (expanded) {
+                        Spacer(GlanceModifier.height(4.dp))
+                        Txt(d.desc, 12.sp, secondary, modifier = GlanceModifier.width(w - 24.dp),
+                            align = androidx.glance.text.TextAlign.Center)
+                    }
+                }
+            }
+        }
+    }
 }
 
 class RibbonWidget : MinimalWidget(DpSize(320.dp, 64.dp)) {
@@ -96,7 +127,7 @@ class RibbonWidget : MinimalWidget(DpSize(320.dp, 64.dp)) {
 }
 
 @Composable
-private fun Capsule(d: WData, locked: Boolean = false) {
+private fun Capsule(d: WData) {
     val w = LocalSize.current.width
     val h = LocalSize.current.height
     val icon = min(min(h * 0.65f, w * 0.29f), 44.dp)
@@ -113,8 +144,8 @@ private fun Capsule(d: WData, locked: Boolean = false) {
             if (details) {
                 Spacer(GlanceModifier.width(12.dp))
                 Column(GlanceModifier.width(w - 156.dp)) {
-                    Txt(if (locked) d.desc else d.model.place.name, 14.sp, color)
-                    if (h >= 54.dp) Txt(if (locked) d.hiLo else d.desc, 12.sp, secondary)
+                    Txt(d.model.place.name, 14.sp, color)
+                    if (h >= 54.dp) Txt(d.desc, 12.sp, secondary)
                 }
             }
         }
@@ -178,4 +209,4 @@ class DriftWidget : MinimalWidget(DpSize(336.dp, 148.dp)) {
 class MistWidgetReceiver : WeatherWidgetReceiver() { override val glanceAppWidget = MistWidget() }
 class RibbonWidgetReceiver : WeatherWidgetReceiver() { override val glanceAppWidget = RibbonWidget() }
 class DriftWidgetReceiver : WeatherWidgetReceiver() { override val glanceAppWidget = DriftWidget() }
-class LockWidgetReceiver : WeatherWidgetReceiver() { override val glanceAppWidget = LockWidget() }
+class DewWidgetReceiver : WeatherWidgetReceiver() { override val glanceAppWidget = DewWidget() }

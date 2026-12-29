@@ -146,6 +146,7 @@ data class Settings(
     val widgetDarkInk: Boolean = false,
     // Misc
     val autoUpdate: Boolean = true,
+    val autoInstall: Boolean = false,
 ) {
     /** Kept for older call sites: true when colours come from the wallpaper. */
     val dynamicColor: Boolean get() = colorSource == ColorSource.MATERIAL_YOU

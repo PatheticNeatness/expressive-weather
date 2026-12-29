@@ -18,7 +18,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "dev.vis.weather"
+        applicationId = "dev.vis.weather.minimal"
         minSdk = 24
         targetSdk = 36
         versionCode = providers.gradleProperty("appVersionCode").get().toInt()
@@ -37,11 +37,6 @@ android {
     }
 
     buildTypes {
-        debug {
-            // Install the fork alongside the upstream release without replacing its data.
-            applicationIdSuffix = ".minimal"
-            versionNameSuffix = "-minimal"
-        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true

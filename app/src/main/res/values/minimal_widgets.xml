@@ -5,11 +5,14 @@
     <string name="minimal_ribbon_desc">A slim strip with temperature, location and conditions.</string>
     <string name="minimal_drift">Drift</string>
     <string name="minimal_drift_desc">An airy timeline of upcoming hours and temperatures.</string>
-    <string name="minimal_lock">Lock weather</string>
-    <string name="minimal_lock_desc">Compact weather without a location label. Requires a compatible lock screen.</string>
+    <string name="minimal_dew">Dew</string>
+    <string name="minimal_dew_desc">An icon-sized temperature and weather lens. Stretch to show more.</string>
+    <string name="minimal_updates">Check PatheticNeatness/expressive-weather when opening the app.</string>
+    <string name="minimal_auto_install">Install updates automatically</string>
+    <string name="minimal_install_hint">Download and install on unmetered connections. Android may ask for confirmation.</string>
     <string name="minimal_glass">Glass background</string>
     <string name="minimal_glass_desc">Turn off for a completely transparent background on all four widgets.</string>
     <string name="minimal_dark_ink">Dark text and symbols</string>
     <string name="minimal_dark_ink_desc">Use dark lettering on a light wallpaper.</string>
-    <string name="minimal_hint">Load a place before adding a widget. Touch and hold a widget to resize it. Lock screen availability depends on your phone.</string>
+    <string name="minimal_hint">Load a place before adding a widget. Touch and hold a widget to resize it.</string>
 </resources>

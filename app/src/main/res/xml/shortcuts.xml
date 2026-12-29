@@ -9,7 +9,7 @@
         <intent
             android:action="dev.vis.weather.action.MAP"
             android:targetClass="dev.vis.weather.MainActivity"
-            android:targetPackage="dev.vis.weather" />
+            android:targetPackage="dev.vis.weather.minimal" />
     </shortcut>
     <shortcut
         android:enabled="true"
@@ -20,7 +20,7 @@
         <intent
             android:action="dev.vis.weather.action.ALERTS"
             android:targetClass="dev.vis.weather.MainActivity"
-            android:targetPackage="dev.vis.weather" />
+            android:targetPackage="dev.vis.weather.minimal" />
     </shortcut>
     <shortcut
         android:enabled="true"
@@ -31,6 +31,6 @@
         <intent
             android:action="dev.vis.weather.action.FRIENDS"
             android:targetClass="dev.vis.weather.MainActivity"
-            android:targetPackage="dev.vis.weather" />
+            android:targetPackage="dev.vis.weather.minimal" />
     </shortcut>
 </shortcuts>

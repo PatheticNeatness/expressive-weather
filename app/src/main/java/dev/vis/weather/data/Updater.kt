@@ -28,7 +28,7 @@ data class Release(val version: String, val notes: String, val apkUrl: String, v
  * Android only accepts it if it is signed with the same key as the installed app.
  */
 object Updater {
-    const val REPO = "visiuun/expressive-weather"
+    const val REPO = "PatheticNeatness/expressive-weather"
     const val REPO_URL = "https://github.com/$REPO"
 
     val currentVersion: String get() = BuildConfig.VERSION_NAME
@@ -48,9 +48,10 @@ object Updater {
             if (conn.responseCode !in 200..299) throw IOException(L.s(R.string.d_update_http_error, conn.responseCode))
             val json = JSONObject(conn.inputStream.bufferedReader().use { it.readText() })
             val version = json.optString("tag_name").removePrefix("v").removePrefix("V")
+            if (!version.matches(Regex("""\d+\.\d+\.\d+"""))) return@withContext null
             val assets = json.optJSONArray("assets") ?: return@withContext null
             val apk = (0 until assets.length()).map { assets.getJSONObject(it) }
-                .firstOrNull { isPhoneApk(it.optString("name")) } ?: return@withContext null
+                .firstOrNull { isPhoneApk(it.optString("name"), version) } ?: return@withContext null
             if (!isNewer(version, currentVersion)) return@withContext null
             Release(
                 version = version,
@@ -64,8 +65,8 @@ object Updater {
         }
     }
 
-    /** The watch app has the same id and key as this one, so installing it here would replace this app. */
-    fun isPhoneApk(name: String): Boolean = name.endsWith(".apk", ignoreCase = true) && !name.contains("wear", ignoreCase = true)
+    /** Only select the release APK for this fork, even if an extra debug or watch build is uploaded. */
+    fun isPhoneApk(name: String, version: String): Boolean = name == "Expressive-Weather-Minimal-$version.apk"
 
     /** Release notes are Markdown; show them as plain text with bullets. */
     private fun plainText(md: String): String = md.lines()
@@ -137,7 +138,13 @@ object Updater {
 
     /** Hands the APK to the system installer, which shows its own confirmation screen. */
     suspend fun install(context: Context, apk: File) = withContext(Dispatchers.IO) {
-        val installer = context.packageManager.packageInstaller
+        val pm = context.packageManager
+        @Suppress("DEPRECATION")
+        val candidate = pm.getPackageArchiveInfo(apk.absolutePath, 0)
+        @Suppress("DEPRECATION")
+        if (candidate == null || candidate.packageName != context.packageName ||
+            candidate.versionCode <= BuildConfig.VERSION_CODE) throw IOException("Unexpected update APK")
+        val installer = pm.packageInstaller
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
             setAppPackageName(context.packageName)
             if (Build.VERSION.SDK_INT >= 31) setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)

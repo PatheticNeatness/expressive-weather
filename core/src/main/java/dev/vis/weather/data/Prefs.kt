@@ -76,6 +76,7 @@ class Prefs(context: Context) {
             widgetGlass = sp.getBoolean("widget_glass", d.widgetGlass),
             widgetDarkInk = sp.getBoolean("widget_dark_ink", d.widgetDarkInk),
             widgetBlack = sp.getBoolean("widget_black", d.widgetBlack),
+            autoInstall = sp.getBoolean("minimal_auto_install", false),
             autoUpdate = sp.getBoolean("auto_update", d.autoUpdate),
         )
     }
@@ -124,6 +125,7 @@ class Prefs(context: Context) {
             putBoolean("widget_glass", s.widgetGlass)
             putBoolean("widget_dark_ink", s.widgetDarkInk)
             putBoolean("widget_black", s.widgetBlack)
+            putBoolean("minimal_auto_install", s.autoInstall)
             putBoolean("auto_update", s.autoUpdate)
         }
     }
@@ -160,8 +162,8 @@ class Prefs(context: Context) {
     }
 
     var lastUpdateCheck: Long
-        get() = sp.getLong("last_update_check", 0L)
-        set(value) = sp.edit { putLong("last_update_check", value) }
+        get() = sp.getLong("minimal_last_update_check", 0L)
+        set(value) = sp.edit { putLong("minimal_last_update_check", value) }
 
     // ---- places
 

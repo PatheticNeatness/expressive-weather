@@ -108,7 +108,7 @@ object WidgetRepo {
 object WidgetUpdater {
     val widgets: List<GlanceAppWidget>
         get() = listOf(
-            MistWidget(), RibbonWidget(), DriftWidget(), LockWidget(),
+            MistWidget(), RibbonWidget(), DriftWidget(), DewWidget(),
         )
 
     private suspend fun ids(context: Context): List<Pair<GlanceAppWidget, GlanceId>> {

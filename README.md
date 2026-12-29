@@ -1,19 +1,19 @@
 ## ColorOS-inspired widget fork
 
-Based on [Expressive Weather by visiuun](https://github.com/visiuun/expressive-weather) under CC BY-NC 4.0. This fork replaces all twelve original phone widgets with four resizable designs. The release badges below refer to upstream builds without these additions.
+Based on [Expressive Weather by visiuun](https://github.com/visiuun/expressive-weather) under CC BY-NC 4.0. This fork replaces all twelve original phone widgets with four resizable designs.
 
 | Widget | Default grid | What it shows |
 | --- | --- | --- |
 | Mist | 2 × 2 | Temperature, conditions and daily range |
 | Ribbon | 4 × 1 | Slim capsule with current weather and city |
 | Drift | 4 × 2 | Upcoming hourly weather, up to six hours |
-| Lock weather | 2 × 1 | Temperature and icon with no city name |
+| Dew | 1 × 1 | Temperature and icon in a small glass lens. Stretch it into a capsule. |
 
-Build with `./gradlew :app:assembleDebug` or download the phone artifact from a successful [fork build](https://github.com/PatheticNeatness/expressive-weather/actions). The debug package uses a separate ID (`dev.vis.weather.minimal`) so it can coexist with upstream. Open the app and load a forecast before adding widgets. The home picker and in-app pin buttons add home widgets.
+[Download the latest phone APK](https://github.com/PatheticNeatness/expressive-weather/releases/latest). Expressive Weather Minimal uses `dev.vis.weather.minimal` and can coexist with upstream. Open the app and load a forecast before adding a widget.
 
 **Settings → Widgets** controls all four designs. Glass background uses a translucent gradient and a fine reflective rim. Switch it off for fully transparent widgets. Choose dark text and symbols for light wallpaper. The app does not read or blur your wallpaper.
 
-**Lock screen compatibility** depends on the system widget host. Lock weather advertises Android home and keyguard support. The ColorOS 17 theme editor on OnePlus 15 may show only selected system tiles. The APK cannot add itself to that catalog. On a compatible host, choose Lock weather for a tile without a city label.
+**Settings → Updates** checks this fork for new versions. Install 1.13.0 manually if you are upgrading from a preview build that checked the upstream repository.
 
 ---
 
@@ -26,14 +26,13 @@ Build with `./gradlew :app:assembleDebug` or download the phone artifact from a 
 **A beautiful, private, open weather app for Android, built with Material 3 Expressive.**
 No ads, no tracking, no API keys, no Google Play Services.
 
-[![Latest release](https://img.shields.io/github/v/release/visiuun/expressive-weather?style=flat-square&label=download&color=4f8ef7)](https://github.com/visiuun/expressive-weather/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/PatheticNeatness/expressive-weather?style=flat-square&label=download&color=4f8ef7)](https://github.com/PatheticNeatness/expressive-weather/releases/latest)
 [![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3ddc84?style=flat-square&logo=android&logoColor=white)](#compatibility)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey?style=flat-square)](LICENSE)
-[![Build](https://img.shields.io/github/actions/workflow/status/visiuun/expressive-weather/build.yml?style=flat-square)](https://github.com/visiuun/expressive-weather/actions)
 
 <img src="docs/screenshots/hero.png" alt="Expressive Weather: weather screen, map, alerts, family & friends and appearance" width="100%" />
 
-### [⬇ Download the latest APK](https://github.com/visiuun/expressive-weather/releases/latest)
+### [⬇ Download the latest APK](https://github.com/PatheticNeatness/expressive-weather/releases/latest)
 
 </div>
 
@@ -134,7 +133,7 @@ See [Install on a watch](#install-on-a-watch).
 
 ### Install
 
-1. Open the **[latest release](https://github.com/visiuun/expressive-weather/releases/latest)** on your phone and download the `Expressive-Weather-x.y.z.apk` file.
+1. Open the **[latest release](https://github.com/PatheticNeatness/expressive-weather/releases/latest)** on your phone and download the `Expressive-Weather-Minimal-x.y.z.apk` file.
 2. Open the downloaded file. If Android asks, allow your browser or file manager to **install unknown apps**.
 3. Tap **Install**.
 
@@ -166,7 +165,7 @@ The watch app doesn't check for updates. To update it, install the newer APK the
 ### Add widgets
 
 - **From the app:** *Settings → Widgets*, then tap the widget you want and confirm **Add to home screen**.
-- **From the home screen:** touch and hold an empty spot, choose **Widgets**, find **Expressive Weather** and drag a widget onto the screen.
+- **From the home screen:** touch and hold an empty spot, choose **Widgets**, find **Expressive Weather Minimal** and drag a widget onto the screen.
 
 Tap a widget to open its forecast. Touch and hold it and drag the handles to resize. Widgets request updates about every 30 minutes when online and refresh when the app loads new data.
 
@@ -188,11 +187,11 @@ The place is only shown: your saved places, widgets and alerts stay as they are.
 
 ### Updates
 
-The app checks this repository's **Releases** when it starts (at most every 6 hours) and offers new versions in a dialog. Tap **Update** and Android will ask you to confirm the install. You can turn this off or check manually in *Settings → Updates*. The first time, Android asks you to allow Expressive Weather to install apps.
+When you open or return to the app, it checks this fork’s latest GitHub release at most once every six hours. Manual checks are always available. To install on unmetered connections, enable **Install updates automatically** in *Settings → Updates* and allow Expressive Weather Minimal to install apps. Android may still request confirmation. On metered connections the app offers a manual download.
 
 *Settings → Updates → What's new* lists the changes in every version. The same list is in [CHANGELOG.md](CHANGELOG.md).
 
-Nothing else is sent anywhere: the check is a single anonymous request to the public GitHub API.
+The check uses GitHub’s public API. The phone updater expects a stable tag like `v1.13.0` and a matching `Expressive-Weather-Minimal-1.13.0.apk` asset signed with the same key and built with a higher version code.
 
 ## Privacy
 
@@ -206,7 +205,7 @@ Nothing else is sent anywhere: the check is a single anonymous request to the pu
   - [aviationweather.gov](https://aviationweather.gov) (NOAA) for the nearest station observation, when local correction is on (only a rough area is sent)
   - The national warning services: [NWS](https://www.weather.gov), [Environment Canada](https://weather.gc.ca), [Bright Sky](https://brightsky.dev) for Deutscher Wetterdienst, [MeteoAlarm](https://meteoalarm.org)
   - [RainViewer](https://www.rainviewer.com) for radar, [OpenStreetMap](https://www.openstreetmap.org) map tiles, and the [NOAA National Hurricane Center](https://www.nhc.noaa.gov) on the map
-  - [GitHub](https://github.com/visiuun/expressive-weather/releases) to check for updates (can be turned off)
+  - [GitHub](https://github.com/PatheticNeatness/expressive-weather/releases) to check for updates (can be turned off)
 
 ## Compatibility
 
@@ -223,7 +222,7 @@ Nothing else is sent anywhere: the check is a single anonymous request to the pu
 You need a **JDK 17 or newer**. Everything else (Gradle, the Android Gradle Plugin, libraries and the required Android SDK platform) is downloaded automatically on the first build.
 
 ```bash
-git clone https://github.com/visiuun/expressive-weather.git
+git clone https://github.com/PatheticNeatness/expressive-weather.git
 cd expressive-weather
 ./gradlew assembleRelease        # Windows: gradlew.bat assembleRelease
 ```

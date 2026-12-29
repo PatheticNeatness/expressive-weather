@@ -99,8 +99,6 @@ abstract class WeatherWidget(private val previewSize: DpSize) : GlanceAppWidget(
     /** Previews render at one representative size (the default would be the provider's minimum). */
     override val previewSizeMode: PreviewSizeMode get() = SizeMode.Responsive(setOf(previewSize))
 
-    open val hideLocation: Boolean = false
-
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         WidgetRepo.pinIfNew(context, id)
         if (WidgetRepo.model(context, null)?.forecast == null) WidgetRefreshWorker.runNow(context)
@@ -113,10 +111,6 @@ abstract class WeatherWidget(private val previewSize: DpSize) : GlanceAppWidget(
             CompositionLocalProvider(LocalWidgetSettings provides (model?.settings ?: Prefs(context).settings.value)) {
                 val f = model?.forecast
                 when {
-                    hideLocation && f == null -> Empty(
-                        if (LocalSize.current.width < 105.dp) "—°" else wStr(R.string.minimal_lock),
-                        actionStartActivity(WidgetLinks.open(context, null)),
-                    )
                     model == null -> Empty(context.getString(R.string.w_pick_location), actionStartActivity(WidgetLinks.open(context, null)))
                     f == null -> Empty(context.getString(if (busy) R.string.w_loading_place else R.string.w_tap_to_load_place, model.place.name), actionRunCallback<RefreshAction>(), busy)
                     else -> Body { Content(WData(model, f, busy, st[WidgetKeys.TAB] ?: 0, st[WidgetKeys.PAGE] ?: 0, st)) }

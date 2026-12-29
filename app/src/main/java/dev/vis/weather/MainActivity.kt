@@ -27,6 +27,11 @@ class MainActivity : ComponentActivity() {
         dev.vis.weather.alerts.AlertScheduler.sync(this)
     }
 
+    override fun onStart() {
+        super.onStart()
+        vm.checkForUpdate(manual = false)
+    }
+
     override fun onStop() {
         super.onStop()
         // Apply the chosen (or weather-matched) launcher icon once the user has left the app.

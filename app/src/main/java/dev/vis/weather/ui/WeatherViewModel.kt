@@ -90,12 +90,11 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
     init {
         showCached()
         if (_state.value.selection != null) refresh()
-        if (settings.value.autoUpdate && System.currentTimeMillis() - prefs.lastUpdateCheck > 6 * 3600_000L) {
-            checkForUpdate(manual = false)
-        }
     }
 
     fun checkForUpdate(manual: Boolean = true) {
+        if (!manual && (!settings.value.autoUpdate ||
+                System.currentTimeMillis() - prefs.lastUpdateCheck < 6 * 3600_000L)) return
         if (_update.value.checking || _update.value.progress != null) return
         viewModelScope.launch {
             _update.update { it.copy(checking = true, message = null, dismissed = false) }
@@ -108,6 +107,11 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
                         message = if (r == null) L.s(R.string.m_update_latest, Updater.currentVersion) else L.s(R.string.m_update_available, r.version),
                     )
                 }
+                if (r != null && !manual && settings.value.autoInstall && settings.value.autoUpdate) {
+                    val app = getApplication<Application>()
+                    val network = app.getSystemService(android.net.ConnectivityManager::class.java)
+                    if (network?.isActiveNetworkMetered == false && Updater.canInstall(app)) installUpdate()
+                }
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -117,6 +121,7 @@ class WeatherViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun installUpdate() {
+        if (_update.value.progress != null) return
         val r = _update.value.release ?: return
         val app = getApplication<Application>()
         if (!Updater.canInstall(app)) {
