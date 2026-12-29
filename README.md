@@ -1,17 +1,19 @@
 ## ColorOS-inspired widget fork
 
-Based on [Expressive Weather by visiuun](https://github.com/visiuun/expressive-weather) under CC BY-NC 4.0. This fork adds four resizable widgets to the Android phone app. The release badges below refer to upstream builds without these additions.
+Based on [Expressive Weather by visiuun](https://github.com/visiuun/expressive-weather) under CC BY-NC 4.0. This fork replaces all twelve original phone widgets with four resizable designs. The release badges below refer to upstream builds without these additions.
 
 | Widget | Default grid | What it shows |
 | --- | --- | --- |
-| Mist | 2 × 2 | Day or night tint, temperature and daily range |
+| Mist | 2 × 2 | Temperature, conditions and daily range |
 | Ribbon | 4 × 1 | Slim capsule with current weather and city |
 | Drift | 4 × 2 | Upcoming hourly weather, up to six hours |
 | Lock weather | 2 × 1 | Temperature and icon with no city name |
 
 Build with `./gradlew :app:assembleDebug` or download the phone artifact from a successful [fork build](https://github.com/PatheticNeatness/expressive-weather/actions). The debug package uses a separate ID (`dev.vis.weather.minimal`) so it can coexist with upstream. Open the app and load a forecast before adding widgets. The home picker and in-app pin buttons add home widgets.
 
-For the lock screen, edit a supported lock-screen theme and look for **Lock weather** in its widget picker. The tile uses Android’s standard keyguard category and normal unlock flow. OPPO controls which providers appear. Compatibility with the ColorOS 17 theme picker is unverified. If absent, the same tile is available on the home screen.
+**Settings → Widgets** controls all four designs. Glass background uses a translucent gradient and a fine reflective rim. Switch it off for fully transparent widgets. Choose dark text and symbols for light wallpaper. The app does not read or blur your wallpaper.
+
+**Lock screen compatibility** depends on the system widget host. Lock weather advertises Android home and keyguard support. The ColorOS 17 theme editor on OnePlus 15 may show only selected system tiles. The APK cannot add itself to that catalog. On a compatible host, choose Lock weather for a tile without a city label.
 
 ---
 
@@ -36,28 +38,6 @@ No ads, no tracking, no API keys, no Google Play Services.
 </div>
 
 ---
-
-## Widgets
-
-Twelve home screen widgets with big, chunky numbers and rounded tiles nested inside each card. All of them resize, follow your wallpaper colours (Material You) and dark mode, with optional pure black backgrounds, and many are interactive right on the home screen.
-
-<img src="docs/screenshots/widgets-1.png" alt="Clock and weather, Now, Air quality, Sun and moon, Rain, Details, Hourly and Weather shape widgets" width="100%" />
-<img src="docs/screenshots/widgets-2.png" alt="Forecast hub, 16-day forecast, Now, Forecast stack and Data tile widgets (wind, UV, sunset, moon, pressure)" width="100%" />
-
-| Widget | Size | What it does |
-|---|---|---|
-| **Now** | 2×1 to 5×5 | Current conditions. Shrinks to a slim pill, grows into a current-weather tile beside hourly tiles |
-| **Clock & weather** | 4×2 | Big clock, a date pill, the current weather and the next hours. Tap the time for alarms, the date for your calendar |
-| **Hourly** | 4×2 | The next 48 hours. Use the ‹ › arrows to page through them |
-| **16-day forecast** | 4×3 | Scrollable daily list with temperature range bars. Tap a day to open it |
-| **Forecast hub** | 4×4 | Switch between **Hourly**, **Daily** and **Details** tabs without opening the app |
-| **Details** | 4×2 | Feels like, wind with a direction arrow, humidity, UV, air quality, rain, pressure, visibility… More tiles appear as you enlarge it |
-| **Rain** | 4×2 | Plain-language nowcast ("Rain starting in ~30 min") and a chart of rain chance for the next 12 or 24 hours |
-| **Sun & moon** | 4×2 | The sun's position between sunrise and sunset, and the moon phase |
-| **Air quality** | 2×2 | Big AQI with its level, fine particles and the strongest pollen |
-| **Weather shape** | 1×1 and up (2×2 default) | The temperature inside one of 28 Material 3 Expressive shapes (cookie, clover, sunny, gem, ghost…). Pick the shape, colours and transparency with a live preview |
-| **Forecast stack** | 4×3 | Stacked panes: the sky and temperature in expressive shapes beside the place, then hourly tiles, then daily tiles |
-| **Data tile** | 2×2 | One number, big: wind, UV index, air quality, feels like, humidity, pressure, rain chance, sunrise/sunset, moon or visibility. Choose it in the widget's settings |
 
 ## The app
 
@@ -188,17 +168,7 @@ The watch app doesn't check for updates. To update it, install the newer APK the
 - **From the app:** *Settings → Widgets*, then tap the widget you want and confirm **Add to home screen**.
 - **From the home screen:** touch and hold an empty spot, choose **Widgets**, find **Expressive Weather** and drag a widget onto the screen.
 
-Once a widget is placed:
-
-| Tap… | …to |
-|---|---|
-| the place name | switch **this widget** to your next saved place (each widget can show a different place; a place in another time zone also shows its local time) |
-| **Hourly / Daily / Details** (Forecast hub) | switch tabs |
-| **‹ ›** (Hourly) | page through the next 48 hours |
-| a day, tile or chart | open the app on that day or detail screen |
-| the clock / date (Clock & weather) | open your alarms / calendar |
-
-Touch and hold a widget, then drag its handles to resize it. Layouts adapt from a slim pill up to a full-screen dashboard. Widgets refresh by themselves about every 30 minutes when you're online, and immediately whenever the app loads new data.
+Tap a widget to open its forecast. Touch and hold it and drag the handles to resize. Widgets request updates about every 30 minutes when online and refresh when the app loads new data.
 
 ### Open it from another app
 

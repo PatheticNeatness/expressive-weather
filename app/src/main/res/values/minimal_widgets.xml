@@ -1,10 +1,15 @@
 <resources>
     <string name="minimal_mist">Mist</string>
-    <string name="minimal_mist_desc">Current conditions and daily range on a soft tinted square.</string>
+    <string name="minimal_mist_desc">Current conditions and daily range.</string>
     <string name="minimal_ribbon">Ribbon</string>
     <string name="minimal_ribbon_desc">A slim strip with temperature, location and conditions.</string>
     <string name="minimal_drift">Drift</string>
     <string name="minimal_drift_desc">An airy timeline of upcoming hours and temperatures.</string>
     <string name="minimal_lock">Lock weather</string>
     <string name="minimal_lock_desc">Compact weather without a location label. Requires a compatible lock screen.</string>
+    <string name="minimal_glass">Glass background</string>
+    <string name="minimal_glass_desc">Turn off for a completely transparent background on all four widgets.</string>
+    <string name="minimal_dark_ink">Dark text and symbols</string>
+    <string name="minimal_dark_ink_desc">Use dark lettering on a light wallpaper.</string>
+    <string name="minimal_hint">Load a place before adding a widget. Touch and hold a widget to resize it. Lock screen availability depends on your phone.</string>
 </resources>

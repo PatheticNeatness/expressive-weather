@@ -73,6 +73,8 @@ class Prefs(context: Context) {
             localCorrection = sp.getBoolean("local_correction", d.localCorrection),
             showDataSource = sp.getBoolean("show_source", d.showDataSource),
             widgetUpdateTime = sp.getBoolean("widget_update_time", d.widgetUpdateTime),
+            widgetGlass = sp.getBoolean("widget_glass", d.widgetGlass),
+            widgetDarkInk = sp.getBoolean("widget_dark_ink", d.widgetDarkInk),
             widgetBlack = sp.getBoolean("widget_black", d.widgetBlack),
             autoUpdate = sp.getBoolean("auto_update", d.autoUpdate),
         )
@@ -119,6 +121,8 @@ class Prefs(context: Context) {
             putBoolean("local_correction", s.localCorrection)
             putBoolean("show_source", s.showDataSource)
             putBoolean("widget_update_time", s.widgetUpdateTime)
+            putBoolean("widget_glass", s.widgetGlass)
+            putBoolean("widget_dark_ink", s.widgetDarkInk)
             putBoolean("widget_black", s.widgetBlack)
             putBoolean("auto_update", s.autoUpdate)
         }
@@ -207,7 +211,7 @@ private val SETTING_KEYS = listOf(
     "icon_pack", "app_icon", "animations", "pause_battery_saver", "haptics", "hourly_style",
     "show_wet_bulb", "daily_days", "card_order", "hidden_cards", "tile_order", "hidden_tiles",
     "map_auto_hide", "temp", "wind", "precip", "pressure", "distance",
-    "24h", "forecast_model", "local_correction", "show_source", "widget_update_time", "widget_black",
+    "24h", "forecast_model", "local_correction", "show_source", "widget_update_time", "widget_black", "widget_glass", "widget_dark_ink",
     "auto_update",
 )
 

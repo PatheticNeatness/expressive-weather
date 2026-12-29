@@ -142,6 +142,8 @@ data class Settings(
     val widgetUpdateTime: Boolean = false,
     /** Widgets: pure black in dark theme instead of the wallpaper colour. Separate from [oled], which is about the app. */
     val widgetBlack: Boolean = false,
+    val widgetGlass: Boolean = true,
+    val widgetDarkInk: Boolean = false,
     // Misc
     val autoUpdate: Boolean = true,
 ) {

@@ -98,15 +98,6 @@ import dev.vis.weather.data.ThemeMode
 import dev.vis.weather.data.WindUnit
 import dev.vis.weather.ui.components.ConnectedChoice
 import dev.vis.weather.ui.components.ShapeBadge
-import dev.vis.weather.widget.AirWidgetReceiver
-import dev.vis.weather.widget.ClockWidgetReceiver
-import dev.vis.weather.widget.DailyWidgetReceiver
-import dev.vis.weather.widget.DetailsWidgetReceiver
-import dev.vis.weather.widget.ForecastWidgetReceiver
-import dev.vis.weather.widget.HourlyWidgetReceiver
-import dev.vis.weather.widget.NowWidgetReceiver
-import dev.vis.weather.widget.RainWidgetReceiver
-import dev.vis.weather.widget.SunMoonWidgetReceiver
 
 enum class SettingsPage { APPEARANCE, LAYOUT, UNITS, ALERTS, FRIENDS, APP_ICON, WIDGETS, DATA, STATS, CHANGELOG, GAME }
 
@@ -184,7 +175,7 @@ fun SettingsScreen(
             Group(stringResource(R.string.s_group_updates), w) {
                 SwitchItem(
                     stringResource(R.string.s_auto_update), stringResource(R.string.s_auto_update_sub),
-                    Icons.Rounded.Update, MaterialShapes.Cookie9Sided, 0, 3, settings.autoUpdate,
+                    Icons.Rounded.Widgets, MaterialShapes.Cookie9Sided, 0, 3, settings.autoUpdate,
                 ) { v -> update { it.copy(autoUpdate = v) } }
                 val r = updates.release
                 val progress = updates.progress
@@ -282,13 +273,13 @@ fun WidgetsScreen(settings: Settings, update: ((Settings) -> Settings) -> Unit, 
         item {
             Group(stringResource(R.string.s_widgets_display), w) {
                 SwitchItem(
-                    stringResource(R.string.s_widgets_update_time), stringResource(R.string.s_widgets_update_time_desc),
-                    Icons.Rounded.Update, MaterialShapes.Cookie9Sided, 0, 2, settings.widgetUpdateTime,
-                ) { v -> update { it.copy(widgetUpdateTime = v) } }
+                    stringResource(R.string.minimal_glass), stringResource(R.string.minimal_glass_desc),
+                    Icons.Rounded.Widgets, MaterialShapes.Cookie9Sided, 0, 2, settings.widgetGlass,
+                ) { v -> update { it.copy(widgetGlass = v) } }
                 SwitchItem(
-                    stringResource(R.string.s_widgets_black), stringResource(R.string.s_widgets_black_desc),
-                    Icons.Rounded.DarkMode, MaterialShapes.Cookie4Sided, 1, 2, settings.widgetBlack,
-                ) { v -> update { it.copy(widgetBlack = v) } }
+                    stringResource(R.string.minimal_dark_ink), stringResource(R.string.minimal_dark_ink_desc),
+                    Icons.Rounded.DarkMode, MaterialShapes.Cookie4Sided, 1, 2, settings.widgetDarkInk,
+                ) { v -> update { it.copy(widgetDarkInk = v) } }
             }
         }
         item {
@@ -302,7 +293,7 @@ fun WidgetsScreen(settings: Settings, update: ((Settings) -> Settings) -> Unit, 
         }
         item {
             Text(
-                stringResource(R.string.s_widgets_hint),
+                stringResource(R.string.minimal_hint),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = w.padding(horizontal = 8.dp),
             )
         }
@@ -351,18 +342,6 @@ private val widgetDescriptions: Map<Int, Int> = mapOf(
     R.string.minimal_ribbon to R.string.minimal_ribbon_desc,
     R.string.minimal_drift to R.string.minimal_drift_desc,
     R.string.minimal_lock to R.string.minimal_lock_desc,
-    R.string.s_widget_now to R.string.s_widget_now_desc,
-    R.string.s_widget_hourly to R.string.s_widget_hourly_desc,
-    R.string.s_widget_daily to R.string.s_widget_daily_desc,
-    R.string.s_widget_hub to R.string.s_widget_hub_desc,
-    R.string.s_widget_clock to R.string.s_widget_clock_desc,
-    R.string.s_widget_details to R.string.s_widget_details_desc,
-    R.string.s_widget_rain to R.string.s_widget_rain_desc,
-    R.string.s_widget_sunmoon to R.string.s_widget_sunmoon_desc,
-    R.string.s_widget_air to R.string.s_widget_air_desc,
-    R.string.s_widget_shape to R.string.s_widget_shape_desc,
-    R.string.s_widget_stack to R.string.s_widget_stack_desc,
-    R.string.s_widget_tile to R.string.s_widget_tile_desc,
 )
 
 @Composable
@@ -459,18 +438,6 @@ private val pinnableWidgets: List<Pair<Int, Class<*>>> = listOf(
     R.string.minimal_ribbon to dev.vis.weather.widget.RibbonWidgetReceiver::class.java,
     R.string.minimal_drift to dev.vis.weather.widget.DriftWidgetReceiver::class.java,
     R.string.minimal_lock to dev.vis.weather.widget.LockWidgetReceiver::class.java,
-    R.string.s_widget_now to NowWidgetReceiver::class.java,
-    R.string.s_widget_hourly to HourlyWidgetReceiver::class.java,
-    R.string.s_widget_daily to DailyWidgetReceiver::class.java,
-    R.string.s_widget_hub to ForecastWidgetReceiver::class.java,
-    R.string.s_widget_clock to ClockWidgetReceiver::class.java,
-    R.string.s_widget_details to DetailsWidgetReceiver::class.java,
-    R.string.s_widget_rain to RainWidgetReceiver::class.java,
-    R.string.s_widget_sunmoon to SunMoonWidgetReceiver::class.java,
-    R.string.s_widget_air to AirWidgetReceiver::class.java,
-    R.string.s_widget_shape to dev.vis.weather.widget.ShapeWidgetReceiver::class.java,
-    R.string.s_widget_stack to dev.vis.weather.widget.StackWidgetReceiver::class.java,
-    R.string.s_widget_tile to dev.vis.weather.widget.DataTileWidgetReceiver::class.java,
 )
 
 private val widgetShapes = listOf(

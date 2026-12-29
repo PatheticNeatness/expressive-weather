@@ -2,6 +2,11 @@
 
 What's new in every version of Expressive Weather, newest first. The app shows this same list in **Settings → Updates → What's new**.
 
+## 1.12.0-glass (2026-12-29)
+
+- Replaced the original phone widgets with Mist, Ribbon, Drift and Lock weather.
+- Added a translucent glass finish, a fully transparent option and dark lettering for light wallpapers in Settings → Widgets.
+
 ## 1.12.0 (2026-12-27)
 
 ### New
