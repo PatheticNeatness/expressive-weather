@@ -2,6 +2,11 @@
 
 What's new in every version of Expressive Weather, newest first. The app shows this same list in **Settings → Updates → What's new**.
 
+## 1.14.1 (2026-12-30)
+
+- Fixed clipped clock digits in Pulse, Axis and Vista. The horizontal clocks now keep the colon and digits on one baseline.
+- Reserved space for each clock line across all three fonts, including compact widget sizes.
+
 ## 1.14.0 (2026-12-29)
 
 - Added Pulse, Axis and Vista clock widgets with live time, weather and optional red hour digits.

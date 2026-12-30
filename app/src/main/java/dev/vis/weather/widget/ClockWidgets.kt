@@ -20,8 +20,6 @@ import androidx.glance.GlanceModifier
 import androidx.glance.LocalContext
 import androidx.glance.LocalSize
 import androidx.glance.appwidget.AndroidRemoteViews
-import androidx.glance.background
-import androidx.glance.appwidget.cornerRadius
 import androidx.glance.layout.*
 import androidx.glance.text.TextAlign
 import dev.vis.weather.R
@@ -31,6 +29,8 @@ import dev.vis.weather.data.Settings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import java.time.Instant
+import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit
 import java.util.Locale
@@ -42,10 +42,10 @@ internal fun hourAccents(hour: Int, use24h: Boolean): Pair<Boolean, Boolean> {
 
 private fun Settings.clockInk() = if (widgetDarkInk) 0xFF101A29.toInt() else android.graphics.Color.WHITE
 
-// A pair of aligned native TextClocks lets the first digit have a different colour.
-// The upper one is limited to one character. Time continues ticking without the app running.
+// Keep the separator on the same baseline as the digits. Reserve enough space
+// for the host's font ascent and descent before it inflates the live TextClock.
 @Composable
-private fun Digits(hour: Boolean, size: Dp) {
+private fun LiveTime(size: Dp, part: ClockPart = ClockPart.FULL) {
     val context = LocalContext.current
     val s = LocalWidgetSettings.current
     val layout = when (s.clockFont) {
@@ -53,21 +53,33 @@ private fun Digits(hour: Boolean, size: Dp) {
         2 -> R.layout.dial_mono
         else -> R.layout.dial_bold
     }
-    val pattern = if (!hour) "mm" else if (s.use24h) "HH" else "hh"
-    val (first, last) = hourAccents(ZonedDateTime.now().hour, s.use24h)
+    val hours = if (s.use24h) "HH" else "hh"
+    val pattern = when (part) {
+        ClockPart.FULL -> "$hours:mm"
+        ClockPart.HOURS -> hours
+        ClockPart.MINUTES -> "mm"
+    }
+    val now = Instant.ofEpochMilli(System.currentTimeMillis()).atZone(ZoneId.systemDefault())
+    val (first, last) = hourAccents(now.hour, s.use24h)
     val red = if (s.widgetDarkInk) 0xFFC4062A.toInt() else 0xFFFF3049.toInt()
-    val accent = hour && s.clockRed
+    val accent = part != ClockPart.MINUTES && s.clockRed
     val rv = RemoteViews(context.packageName, layout)
-    for (id in listOf(R.id.dial_pair, R.id.dial_first)) {
+    for (id in listOf(R.id.dial_time, R.id.dial_hours, R.id.dial_first)) {
+        rv.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_DIP, size.value)
         rv.setCharSequence(id, "setFormat12Hour", pattern)
         rv.setCharSequence(id, "setFormat24Hour", pattern)
-        rv.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_DIP, size.value)
     }
-    rv.setTextColor(R.id.dial_pair, if (accent && last) red else s.clockInk())
-    rv.setTextColor(R.id.dial_first, if (accent && first) red else s.clockInk())
+    // Only the two optional colour overlays truncate their copy of the live time.
+    rv.setTextColor(R.id.dial_time, s.clockInk())
+    rv.setTextColor(R.id.dial_hours, red)
+    rv.setTextColor(R.id.dial_first, if (first) red else s.clockInk())
+    rv.setViewVisibility(R.id.dial_hours, if (accent && last) View.VISIBLE else View.GONE)
     rv.setViewVisibility(R.id.dial_first, if (accent && first != last) View.VISIBLE else View.GONE)
-    AndroidRemoteViews(rv)
+    val width = size * (if (part == ClockPart.FULL) 3.14f else 1.32f)
+    AndroidRemoteViews(rv, modifier = GlanceModifier.width(width).height(size * 1.44f))
 }
+
+private enum class ClockPart { FULL, HOURS, MINUTES }
 
 @Composable
 private fun DateLine() {
@@ -78,21 +90,6 @@ private fun DateLine() {
     rv.setCharSequence(R.id.dial_date, "setFormat24Hour", pattern)
     rv.setTextColor(R.id.dial_date, LocalWidgetSettings.current.clockInk())
     AndroidRemoteViews(rv)
-}
-
-@Composable
-private fun TimeLine(size: Dp) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Digits(true, size)
-        val dot = size * .088f
-        Column(GlanceModifier.padding(horizontal = size * .062f)) {
-            repeat(2) { i ->
-                if (i > 0) Spacer(GlanceModifier.height(size * .19f))
-                Box(GlanceModifier.size(dot).background(ink).cornerRadius(dot / 2)) {}
-            }
-        }
-        Digits(false, size)
-    }
 }
 
 internal fun detailText(d: WData): String {
@@ -124,12 +121,12 @@ class PulseWidget : MinimalWidget(DpSize(330.dp, 72.dp)) {
     override fun Content(d: WData) {
         val w = LocalSize.current.width
         val h = LocalSize.current.height
-        val size = min(min(w * .136f, h * .62f), 68.dp)
+        val size = min(min(w * .136f, h * .56f), 68.dp)
         Surface(openApp(d), true) {
             Row(GlanceModifier.fillMaxWidth().padding(horizontal = min(w * .065f, 26.dp)),
                 verticalAlignment = Alignment.CenterVertically) {
                 Column {
-                    TimeLine(size)
+                    LiveTime(size)
                     if (d.s.clockDate && h >= 110.dp) DateLine()
                 }
                 Spacer(GlanceModifier.defaultWeight())
@@ -148,13 +145,13 @@ class AxisWidget : MinimalWidget(DpSize(174.dp, 186.dp)) {
     override fun Content(d: WData) {
         val w = LocalSize.current.width
         val h = LocalSize.current.height
-        val size = min(min(w * .32f, h * .35f), 108.dp)
+        val size = min(min(w * .32f, h * .31f), 108.dp)
         Surface(openApp(d), false) {
             Row(GlanceModifier.fillMaxWidth().padding(horizontal = w * .07f),
                 verticalAlignment = Alignment.CenterVertically) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Digits(true, size)
-                    Digits(false, size)
+                    LiveTime(size, ClockPart.HOURS)
+                    LiveTime(size, ClockPart.MINUTES)
                 }
                 Column(GlanceModifier.defaultWeight(), horizontalAlignment = Alignment.CenterHorizontally) {
                     WIcon(d.code, d.isDay, min(size * .69f, 64.dp), d.s, wind = d.wind)
@@ -179,13 +176,13 @@ class VistaWidget : MinimalWidget(DpSize(350.dp, 200.dp)) {
         val w = LocalSize.current.width
         val h = LocalSize.current.height
         if (h < 106.dp || w < 208.dp) return PulseWidget().Content(d)
-        val size = min(min(w * .15f, h * .31f), 85.dp)
+        val size = min(min(w * .15f, h * .29f), 85.dp)
         val future = d.hours.filter { it.time > d.nowSec }.take((w.value / 62).toInt().coerceIn(3, 6))
         Surface(openApp(d), false) {
             Column(GlanceModifier.fillMaxWidth().padding(horizontal = 16.dp)) {
                 Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Column {
-                        TimeLine(size)
+                        LiveTime(size)
                         if (d.s.clockDate) DateLine()
                     }
                     Column(GlanceModifier.defaultWeight(), horizontalAlignment = Alignment.End) {
